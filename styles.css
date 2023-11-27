@@ -1,0 +1,87 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 20px;
+    overflow-y: auto;
+    background-color: #f4f4f4; /* Ajout d'une couleur de fond */
+}
+
+.container {
+    max-width: 600px; /* Ajustement de la largeur de la boîte de contenu */
+    margin: 20px auto; /* Centrage de la boîte de contenu */
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Ajout d'une légère ombre */
+}
+
+h1 {
+    color: #333;
+}
+
+form {
+    margin: 20px 0;
+}
+
+label {
+    margin-right: 10px;
+}
+
+input {
+    padding: 10px; /* Ajustement de la taille du champ de saisie */
+    width: 80%;
+    box-sizing: border-box; /* Garantit que la largeur inclut le rembourrage */
+}
+
+button {
+    padding: 10px 20px; /* Ajustement de la taille du bouton */
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease; /* Ajout d'une transition en douceur */
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+#candidatesList {
+    margin-top: 20px;
+}
+
+/* Nouveau style pour la liste déroulante */
+select {
+    padding: 10px;
+    width: 80%;
+    box-sizing: border-box;
+}
+
+/* Nouveau style pour le conteneur des résultats */
+#resultats {
+    margin-top: 20px;
+}
+
+/* Nouveau style pour le tableau d'informations */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+}
+
+table, th, td {
+    border: 1px solid #ddd;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #4CAF50;
+    color: white;
+}
