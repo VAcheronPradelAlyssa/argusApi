@@ -14,14 +14,14 @@ L'application permet aux commissaires-priseurs de consulter rapidement les spéc
   - Sous-modèle et trim level
   - Année de fabrication
   - Nombre de portes et places
-- 📊 Interface simple et intuitive
+- 📊 Interface moderne et responsive
 - ⚡ Intégration API REST L'Argus
 
 ## Architecture
 
 ### Technologie
 - **Frontend** : HTML5, CSS3, JavaScript vanilla
-- **Backend** : Python (serveur web)
+- **Backend** : Python 3 (serveur web)
 - **API Externe** : L'Argus (API REST JSON)
 
 ### API REST L'Argus
@@ -32,33 +32,108 @@ L'application communique avec l'API REST de L'Argus pour :
 
 Authentification via **JWT Bearer Token**
 
-## Utilisation
+## Installation et Configuration
 
-### Configuration de l'API Token
+### Prérequis
+- Python 3.7+
+- Un compte auprès de L'Argus avec un token JWT valide
 
-Avant d'utiliser l'application, vous devez configurer votre token API L'Argus :
+### Setup
 
-**Option 1 - Variable d'environnement (recommandé)**
+1. **Cloner le repository**
 ```bash
-export API_TOKEN='votre-token-jwt-ici'
+git clone https://github.com/VacheronAlyssa/argustest.git
+cd argustest
+```
+
+2. **Configurer le token API**
+```bash
+export API_TOKEN='votre-jwt-token-ici'
+```
+
+3. **Lancer le serveur**
+```bash
 python server.py
 ```
 
-**Option 2 - LocalStorage (développement)**
-Ouvrir la console navigateur et exécuter :
+4. **Accéder à l'application**
+```
+http://localhost:8000
+```
+
+## Comment ça marche
+
+### Architecture de sécurité
+1. **Le token API n'est jamais exposé en dur dans le code**
+2. **Le serveur Python charge le token depuis `API_TOKEN` env variable**
+3. **Le serveur injecte le token dans `index.html` en tant que `window.API_CONFIG`**
+4. **Les requêtes API utilisent ce token injecté de manière sécurisée**
+
+### Utilisation
+1. Entrez le numéro d'immatriculation (ex: AA-123-BB)
+2. Cliquez sur "Rechercher" ou appuyez sur Entrée
+3. Sélectionnez la version du véhicule dans la liste déroulante
+4. Les informations complètes s'affichent automatiquement
+
+## Gestion des tokens en développement
+
+### Production (recommandé)
+```bash
+export API_TOKEN='votre-production-token' && python server.py
+```
+
+### Développement (alternatif)
+Depuis la console navigateur :
 ```javascript
-localStorage.setItem('argus_api_token', 'votre-token-jwt-ici');
+// Réinitialiser le token temporairement
+window.API_CONFIG.API_TOKEN = 'votre-token-dev';
 ```
 
-### Lancer l'application
+## Structure du projet
 
-1. Serveur Python
-```bash
-python server.py
+```
+argustest/
+├── index.html          # Interface HTML (configuration injectée à l'exécution)
+├── script.js          # Logique JavaScript (JSDoc, gestion API, UI)
+├── styles.css         # Styles CSS modernes et responsifs
+├── server.py          # Serveur Python avec injection de config
+├── .env.example       # Template de configuration
+├── .gitignore         # Exclut les fichiers sensibles
+└── README.md          # Documentation
 ```
 
-2. Accéder à http://localhost:8000 (ou le port configuré)
+## Code Quality
 
-3. Entrez le numéro d'immatriculation d'un véhicule
-4. Sélectionnez la version du véhicule dans la liste déroulante
-5. Consultez les informations détaillées affichées
+✅ **Documentation**
+- JSDoc complet pour toutes les fonctions
+- Commentaires explicatifs en français
+- Logs structurés avec emojis
+
+✅ **Sécurité**
+- Token API jamais exposé en dur
+- Variables d'environnement pour la configuration
+- Gestion d'erreurs robuste
+
+✅ **UX/UI**
+- Design moderne avec gradient et animations
+- Responsive sur mobile et desktop
+- Messages d'erreur clairs
+- Support de la touche Entrée
+
+✅ **Maintenabilité**
+- Code modulaire et lisible
+- Noms de fonctions explicites
+- Séparation des responsabilités
+
+## Notes importantes
+
+- Le token API expire après un certain temps - il faudra le renouveler auprès de L'Argus si necessaire
+- L'immatriculation doit être au format français (AA-123-BB)
+- Certaines plaques peuvent retourner plusieurs versions du même véhicule
+
+## Support
+
+Qui a un probleme ? Consultez :
+1. La console du navigateur (F12) pour les logs détaillés (emojis helpful!)
+2. Le terminal du serveur pour les erreurs backend
+3. La variable `window.API_CONFIG` si le token n'est pas défini
