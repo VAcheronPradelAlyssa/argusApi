@@ -128,7 +128,7 @@ argustest/
 ## Notes importantes
 
 - Le token API expire après un certain temps - il faudra le renouveler auprès de L'Argus si necessaire
-- L'immatriculation doit être au format français (AA-123-BB)
+- L'immatriculation doit être au format français (AA-123-BB , aa123bb )
 - Certaines plaques peuvent retourner plusieurs versions du même véhicule
 
 ## Support
