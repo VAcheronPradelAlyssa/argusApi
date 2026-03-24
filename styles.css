@@ -1,87 +1,251 @@
-body {
-    font-family: Arial, sans-serif;
-    text-align: center;
-    margin: 20px;
-    overflow-y: auto;
-    background-color: #f4f4f4; /* Ajout d'une couleur de fond */
+/* ============================================================
+   ArgusTest - Styles principales
+   ============================================================ */
+
+:root {
+    --primary-color: #0066cc;
+    --secondary-color: #f0f4f8;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --border-color: #ddd;
+    --text-color: #333;
+    --light-text-color: #666;
 }
 
-.container {
-    max-width: 600px; /* Ajustement de la largeur de la boîte de contenu */
-    margin: 20px auto; /* Centrage de la boîte de contenu */
-    padding: 20px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    background-color: #fff;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Ajout d'une légère ombre */
-}
-
-h1 {
-    color: #333;
-}
-
-form {
-    margin: 20px 0;
-}
-
-label {
-    margin-right: 10px;
-}
-
-input {
-    padding: 10px; /* Ajustement de la taille du champ de saisie */
-    width: 80%;
-    box-sizing: border-box; /* Garantit que la largeur inclut le rembourrage */
-}
-
-button {
-    padding: 10px 20px; /* Ajustement de la taille du bouton */
-    background-color: #4CAF50;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s ease; /* Ajout d'une transition en douceur */
-}
-
-button:hover {
-    background-color: #45a049;
-}
-
-#candidatesList {
-    margin-top: 20px;
-}
-
-/* Nouveau style pour la liste déroulante */
-select {
-    padding: 10px;
-    width: 80%;
+* {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
-/* Nouveau style pour le conteneur des résultats */
-#resultats {
-    margin-top: 20px;
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    padding: 20px;
 }
 
-/* Nouveau style pour le tableau d'informations */
-table {
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    font-size: 2.5em;
+    text-align: center;
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--light-text-color);
+    margin-bottom: 30px;
+    font-size: 1.1em;
+}
+
+/* ============================================================
+   Formulaire de recherche
+   ============================================================ */
+
+.search-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.search-section label {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.search-section input {
+    flex: 1;
+    min-width: 250px;
+    padding: 12px 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1em;
+    transition: border-color 0.3s ease;
+}
+
+.search-section input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+.search-section input::placeholder {
+    color: #999;
+}
+
+#boutonRecherche {
+    padding: 12px 30px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+#boutonRecherche:hover {
+    background: #0052a3;
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+    transform: translateY(-2px);
+}
+
+#boutonRecherche:active {
+    transform: translateY(0);
+}
+
+/* ============================================================
+   Résultats
+   ============================================================ */
+
+#resultats {
+    margin-bottom: 30px;
+}
+
+.versions-dropdown {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1em;
+    background: white;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.versions-dropdown:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+/* ============================================================
+   Messages
+   ============================================================ */
+
+.info-message {
+    padding: 15px;
+    background: var(--secondary-color);
+    border-left: 4px solid var(--primary-color);
+    border-radius: 4px;
+    color: var(--text-color);
+    margin: 15px 0;
+}
+
+.loading {
+    padding: 15px;
+    background: #e3f2fd;
+    border-left: 4px solid var(--primary-color);
+    border-radius: 4px;
+    color: var(--primary-color);
+    text-align: center;
+    font-weight: 500;
+}
+
+.error-message {
+    padding: 15px;
+    background: #fee;
+    border-left: 4px solid var(--danger-color);
+    border-radius: 4px;
+    color: var(--danger-color);
+    font-weight: 500;
+}
+
+/* ============================================================
+   Table d'informations
+   ============================================================ */
+
+#infosVersionDiv {
+    margin-top: 30px;
+}
+
+.infos-table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 20px;
-    background-color: white;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
-table, th, td {
-    border: 1px solid #ddd;
+.infos-table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s ease;
 }
 
-th, td {
-    padding: 12px;
-    text-align: left;
+.infos-table tbody tr:hover {
+    background-color: var(--secondary-color);
 }
 
-th {
-    background-color: #4CAF50;
-    color: white;
+.infos-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.infos-table td {
+    padding: 14px 18px;
+}
+
+.label-cell {
+    font-weight: 600;
+    color: var(--primary-color);
+    width: 30%;
+    background: var(--secondary-color);
+}
+
+.value-cell {
+    color: var(--text-color);
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    .search-section {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .search-section label {
+        width: 100%;
+    }
+
+    .search-section input,
+    .search-section button {
+        width: 100%;
+    }
+
+    .infos-table td {
+        padding: 12px 10px;
+        font-size: 0.95em;
+    }
+
+    .label-cell {
+        width: 45%;
+    }
 }

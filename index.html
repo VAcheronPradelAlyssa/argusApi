@@ -1,19 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
-    <title>Votre Titre</title>
+    <title>ArgusTest - Informations Véhicules</title>
 </head>
 <body>
-    <label for="plaqueInput">Plaque d'immatriculation :</label>
-    <input type="text" id="plaqueInput" name="plaqueInput">
-    <button id="boutonRecherche">Rechercher</button>
+    <div class="container">
+        <h1>ArgusTest</h1>
+        <p class="subtitle">Récupérateur d'informations véhicules via API L'Argus</p>
 
-    <div id="resultats"></div>
-    <div id="infosVersionDiv"></div>
+        <div class="search-section">
+            <label for="plaqueInput">Plaque d'immatriculation :</label>
+            <input 
+                type="text" 
+                id="plaqueInput" 
+                name="plaqueInput" 
+                placeholder="Ex: AA-123-BB"
+                autocomplete="off"
+            >
+            <button id="boutonRecherche">🔍 Rechercher</button>
+        </div>
+
+        <div id="resultats"></div>
+        <div id="infosVersionDiv"></div>
+    </div>
+
+    <!-- Injection du token depuis le serveur (voir server.py) -->
+    <script>
+        window.API_CONFIG = {
+            API_BASE_URL: 'https://api.largus.fr',
+            API_TOKEN: '{{API_TOKEN}}'
+        };
+    </script>
 
     <script src="script.js"></script>
 </body>
