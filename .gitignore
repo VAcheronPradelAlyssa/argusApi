@@ -1,0 +1,23 @@
+# Fichiers de configuration sensibles
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Dépendances
+node_modules/
+__pycache__/
+*.pyc
+
+# Logs
+*.log
+logs/
+
+# Cache
+.cache/
+.DS_Store
